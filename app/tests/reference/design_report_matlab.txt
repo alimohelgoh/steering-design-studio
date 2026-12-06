@@ -1,0 +1,47 @@
+
+--------------------------------------------------------------------------
+ STEERING SYSTEM DESIGN REPORT
+ Model: Drakulic et al., IOP Conf. Ser. Mater. Sci. Eng. 1271 (2022) 012009
+ Date : 2026-11-02 22:19
+--------------------------------------------------------------------------
+
+ 1. GEOMETRY
+   Rack layout                       behind front axle
+   Steering arm p / angle gamma        75.0 mm / 14.00 deg
+   Axle-to-rack d / rack length h      85.0 mm /  420.0 mm
+   Tie-rod length ls (derived)        351.8 mm
+   KP ground-point spacing b0        1159.4 mm
+   Pinion pitch diameter               20.0 mm  (62.8 mm rack / rev)
+   KPI / caster                       6.00 /  6.00 deg
+   Scrub radius rs / mech. trail n     30.3 mm /   24.7 mm
+   lM / alphaM / beta_ZiKP             39.1 mm / 39.19 deg /  8.45 deg
+
+ 2. KINEMATICS (full lock, rack travel 30.0 mm)
+   Steering-wheel angle to lock       171.9 deg
+   Inner / outer wheel angle          26.86 /  23.13 deg
+   Ackermann at full lock              41.6 %
+   Steering ratio on centre            7.21 : 1
+   Outer-wheel turning radius          3.95 m   (limit 4.50 m)  PASS
+   Optimised gamma for 100 % Ack.    24.92 deg (RMS err 0.511 deg; current 2.795 deg)  [not applied]
+
+ 3. MANOEUVRE  "paper", 50 km/h, steering-wheel amplitude -70 deg
+   Peak lateral acceleration           1.49 g
+   Peak slip angle  left / right       6.61 /   6.84 deg
+   Peak wheel load  FL / FR            1185 /    669 N
+   Peak rack force from L / R wheel    1166 /    307 N
+   Peak total rack force               1306 N
+   Peak tie-rod tension / compr.        308 /   1166 N
+   Peak steering-wheel torque         13.06 N m (limit 20 N m)  PASS
+   Exact vs paper formulation (mean |dev|, right turn): R 6.3 %, L 10.5 %
+
+ 4. STRUCTURAL CHECKS  (load factor 2.0, required SF >= 1.50)
+   Tie rod 15.9 x 1.24 mm: sigma =   40.9 MPa  SF_yield    =  11.24  PASS
+                             Pcr   =  25137 N    SF_buckling =  10.78  PASS
+   Column  19.1 x 1.65 mm: tau   =   36.1 MPa  SF_shear    =   7.35  PASS
+
+ 5. BOTH-DIRECTION CHECK (sine steer +/-60 deg, 0.50 Hz)
+   Peak steering-wheel torque         13.05 N m
+   Peak rack force                     1305 N
+
+ OVERALL: PASS
+--------------------------------------------------------------------------
