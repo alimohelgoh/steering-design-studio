@@ -1,10 +1,10 @@
 function make_reference()
 %MAKE_REFERENCE  Run the ORIGINAL MATLAB model for the test cases and write
 %   JSON files used by the Python numerical-equivalence tests.
-%   The model functions in ../../matlab_model are called unchanged; the
+%   The model functions in ../../../matlab are called unchanged; the
 %   sequence below reproduces main_steering_design.m steps 1-7 without plots.
 here = fileparts(mfilename('fullpath'));
-addpath(fullfile(here, '..', '..', 'matlab_model'));
+addpath(fullfile(here, '..', '..', '..', 'matlab'));   % repository's matlab/ folder
 cases = {};
 
 P = steering_params();
