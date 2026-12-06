@@ -1,0 +1,9 @@
+Steering Design Studio 1.1.0 self-test  |  Windows-10-10.0.19043-SP0  |  analysis time 2.50 s
+PASS  Peak steering-wheel torque (N m)     app=13.058311421598182       matlab=13.058311421688254       rel.dev=6.90e-12
+PASS  Peak total rack force (N)            app=1305.8311421598182       matlab=1305.8311421688254       rel.dev=6.90e-12
+PASS  Ackermann at full lock (%)           app=41.58128662437113        matlab=41.581286624371906       rel.dev=1.86e-14
+PASS  Both-direction peak torque (N m)     app=13.054349500822424       matlab=13.054349500841065       rel.dev=1.43e-12
+PASS  Tie-rod buckling safety factor       app=10.776475407886396       matlab=10.776475409274374       rel.dev=1.29e-10
+PASS  Optimised steering-arm angle (deg)   app=24.918384069666967       matlab=24.918384069671205       rel.dev=1.70e-13
+PASS  exports written (PDF, XLSX, 5 CSV, TXT, 20 PNG) and configuration round trip
+SELF-TEST PASSED
