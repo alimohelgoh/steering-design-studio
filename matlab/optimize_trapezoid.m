@@ -32,11 +32,11 @@ P = derive_params(P);
 u = linspace(0, 1.5*P.steer.rackTravelMax, 400)'*P.steer.rackSign;
 K = steering_kinematics(P, u);
 ok = K.valid & K.dR > 0;
-dout = K.dR(ok);  di = K.dL(ok);
-sel = dout >= deg2rad(1) & dout <= deg2rad(outerMax_deg);
+dO = K.dR(ok);  dI = K.dL(ok);
+sel = dO >= deg2rad(1) & dO <= deg2rad(outerMax_deg);
 if nnz(sel) < 5, e = 1e3; return; end
-dout = dout(sel);  di = di(sel);
-diAck = atan2(1, cot(dout) - P.steer.b0/P.veh.L);
-diT   = dout + target/100*(diAck - dout);
-e = rad2deg(sqrt(mean((di - diT).^2)));
+dO = dO(sel);  dI = dI(sel);
+diAck = atan2(1, cot(dO) - P.steer.b0/P.veh.L);
+diT   = dO + target/100*(diAck - dO);
+e = rad2deg(sqrt(mean((dI - diT).^2)));
 end

@@ -41,13 +41,13 @@ P.veh.awdFront= 0.0;      % front share of tractive force if AWD    [-]
 % Layout: 'rear'  -> rack BEHIND the front axle (paper Fig. 1, eqs 1-7)
 %         'front' -> rack AHEAD of the front axle (paper Fig. 2, eqs 8-14)
 P.steer.layout    = 'rear';
-P.steer.p         = 0.070;   % steering-arm length (hub)             [m]
+P.steer.p         = 0.075;   % steering-arm length (hub)             [m]
 P.steer.gamma_deg = 14.0;    % steering-arm angle to x-axis (gamma)  [deg]
                              %   rear layout : measured INBOARD
                              %   front layout: measured OUTBOARD
 P.steer.d         = 0.085;   % axle-to-rack distance (plan view)     [m]
 P.steer.h         = 0.420;   % rack length between inner joints (h)  [m]
-P.steer.Dp        = 0.024;   % pinion pitch diameter (Dzzl)          [m]
+P.steer.Dp        = 0.020;   % pinion pitch diameter (Dzzl)          [m]
 P.steer.eta       = 1.00;    % rack & pinion efficiency (paper: 1.0) [-]
 P.steer.rackTravelMax = 0.030; % rack travel to the steering stop, each side [m]
 

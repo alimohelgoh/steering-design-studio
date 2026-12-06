@@ -51,7 +51,6 @@ R = simulate_maneuver(P);
 %% 5 -------------------------- Cross-check with the paper formulation
 % Paper model is valid for right turns only (outer = left wheel).
 mask = R.theta < -deg2rad(1);
-o = ones(size(R.t));
 R.paper.mask = mask;
 R.paper.M = kingpin_moments_paper(P.kpg, -R.delta(:,1), -R.delta(:,2), ...
     [R.Fz(:,2) R.Fz(:,1)], [R.Fx(:,2) R.Fx(:,1)], ...

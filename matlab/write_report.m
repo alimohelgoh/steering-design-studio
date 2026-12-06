@@ -10,7 +10,7 @@ w(' Model: Drakulic et al., IOP Conf. Ser. Mater. Sci. Eng. 1271 (2022) 012009\n
 w(' Date : %s\n%s\n', datestr(now, 'yyyy-mm-dd HH:MM'), line);
 
 w('\n 1. GEOMETRY\n');
-w('   Rack layout                       %s of front axle\n', ternary(strcmpi(P.steer.layout,'rear'),'behind','ahead'));
+w('   Rack layout                       %s front axle\n', ternary(strcmpi(P.steer.layout,'rear'),'behind','ahead of'));
 w('   Steering arm p / angle gamma      %6.1f mm / %5.2f deg\n', 1e3*P.steer.p, P.steer.gamma_deg);
 w('   Axle-to-rack d / rack length h    %6.1f mm / %6.1f mm\n', 1e3*P.steer.d, 1e3*P.steer.h);
 w('   Tie-rod length ls (derived)       %6.1f mm\n', 1e3*P.steer.ls);

@@ -38,11 +38,14 @@ plot(A.theta_deg, A.ratio, '-', 'Color', c(1,:), 'LineWidth', 2);
 xlabel('Steering-wheel angle [deg]'); ylabel('Steering ratio [-]');
 title('Overall steering ratio  d\theta / d\delta_{mean}');
 styl();
-subplot(2,2,4); hold on; axis equal;
+subplot(2,2,4); hold on;
 draw_linkage(A.Kcentre, c(8,:), '-');
 draw_linkage(A.Klock,   c(1,:), '-');
-xlabel('x [m]'); ylabel('y [m]');
-title(sprintf('Plan view (%s rack): straight / full lock', P.steer.layout));
+axis equal; axis tight;
+yl = ylim; ylim(yl + [-0.04 0.04]); xl = xlim; xlim(xl + [-0.03 0.03]);
+xlabel('y (lateral, + = left) [m]'); ylabel('x (+ = forward) [m]');
+set(gca, 'XDir', 'reverse');
+title(sprintf('Plan view from above, to scale (%s rack): grey straight, blue full left lock', P.steer.layout));
 styl();
 figtitle(sprintf(['Steering trapezoid  |  p = %.0f mm, \\gamma = %.1f deg, d = %.0f mm, ', ...
     'h = %.0f mm, l_s = %.0f mm'], 1e3*P.steer.p, P.steer.gamma_deg, 1e3*P.steer.d, ...
@@ -128,6 +131,7 @@ plot(t, R.S.Tsw, 'Color', c(1,:), 'LineWidth', 2);
 yl = P.design.TswMax;
 plot(t([1 end]), [yl yl], ':', 'Color', c(8,:), 'LineWidth', 1.5);
 plot(t([1 end]), -[yl yl], ':', 'Color', c(8,:), 'LineWidth', 1.5);
+ylim(1.15*[-yl yl]);
 xlabel('Time [s]'); ylabel('T_{sw} [N m]');
 title('Steering-wheel torque (driver)  (dotted = design limit)'); styl();
 subplot(2,2,4); hold on;
@@ -207,12 +211,12 @@ end
 end
 
 function draw_linkage(K, col, ls)
-pts = @(a, b) plot([a(1) b(1)], [a(2) b(2)], ls, 'Color', col, 'LineWidth', 2);
+pts = @(a, b) plot([a(2) b(2)], [a(1) b(1)], ls, 'Color', col, 'LineWidth', 2);
 pts(K.KL, K.AL(1,:));  pts(K.AL(1,:), K.JL(1,:));
 pts(K.JL(1,:), K.JR(1,:));
 pts(K.JR(1,:), K.AR(1,:));  pts(K.AR(1,:), K.KR);
-plot([K.KL(1) K.KR(1)], [K.KL(2) K.KR(2)], ':', 'Color', [0.6 0.6 0.6], 'LineWidth', 1);
-plot([K.KL(1) K.KR(1)], [K.KL(2) K.KR(2)], 'o', 'Color', col, ...
+plot([K.KL(2) K.KR(2)], [K.KL(1) K.KR(1)], ':', 'Color', [0.6 0.6 0.6], 'LineWidth', 1);
+plot([K.KL(2) K.KR(2)], [K.KL(1) K.KR(1)], 'o', 'Color', col, ...
     'MarkerFaceColor', col, 'MarkerSize', 6);
 end
 
