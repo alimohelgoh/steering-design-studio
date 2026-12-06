@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Steering Design Studio: rack-and-pinion steering design software and verified reference model"
+version: 1.1.0
+date-released: 2026-12-06
+authors:
+  - family-names: Elgohary
+    given-names: Ali
+    affiliation: "Mechanical Power Engineering Department, Tanta University, Tanta, Egypt"
+    orcid: "https://orcid.org/0009-0005-0311-1069"
+keywords:
+  - steering system
+  - rack and pinion
+  - Ackermann geometry
+  - kingpin moment
+  - Formula Student
