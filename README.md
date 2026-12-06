@@ -13,7 +13,7 @@ It extends the analytical model of Drakulić et al. (IOP Conf Ser Mater Sci Eng.
 | Folder | What it holds |
 |---|---|
 | `app/` | Source code of the Steering Design Studio desktop application (Python 3.12, PySide6, NumPy, SciPy, Matplotlib), version 1.1.0 |
-| `matlab/` | Reference implementation of the model in the MATLAB language (22 files, base functions only); runs in MATLAB and in GNU Octave 8.4 |
+| `matlab/` | Reference implementation of the model in the MATLAB language (22 files, base functions only); runs in MATLAB and in GNU Octave 8.4. `app/tests/reference/make_reference.m` uses it to produce the reference data for the application's equivalence tests |
 | `reference_results/` | Script that reproduces the results used for the article's figures and sensitivity study, and its output (`reference_results.json`) |
 | `paper_figures/` | Script that draws Figs. 1 to 8 of the article from the reference results, and the two application screenshots used in Fig. 3 |
 
@@ -26,7 +26,7 @@ main_steering_design      % full design study with report and figures
 run_tests                 % consistency checks
 ```
 
-To regenerate the reference results used in the article (the vehicle data of Table 4 of the article: steering-arm length 0.075 m, pinion pitch diameter 0.020 m):
+The default parameters in `steering_params.m` are the vehicle data of Table 4 of the article. To regenerate the reference results used for the article's figures and sensitivity study:
 
 ```
 octave --no-gui reference_results/export_reference_results.m
@@ -39,7 +39,22 @@ cd paper_figures
 python make_figures.py
 ```
 
-The variable `do` in `ackermann_analysis.m` and `optimize_trapezoid.m` was renamed `dout`, because `do` is a reserved word in Octave. The rename has no effect in MATLAB.
+## Running the application from source
+
+With Python 3.12 on Windows, from the `app/` folder:
+
+```
+pip install -r requirements.txt
+python src/run_app.py
+```
+
+The installation check runs without a licence:
+
+```
+python src/run_app.py --self-test sds_selftest
+```
+
+The graphical application asks for a licence key at start-up. Reviewers and researchers who want to run it can request a key from the author. The calculation core (`app/src/steering_app/core/`) and the tests (`app/tests/`, run with `pytest`) need no licence. `app/tests/equivalence.py` repeats the comparison with the MATLAB reference results in `app/tests/reference/`.
 
 ## Default data
 
