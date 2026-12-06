@@ -1,0 +1,17 @@
+# Never commit licence-signing material or generated licences
+*.pem
+*.key
+*private*
+*PRIVATE*
+vendor/
+vendor_kit/
+license_generator.py
+*.sdslic
+
+# Build and cache output
+__pycache__/
+*.pyc
+build/
+dist/
+matlab/results/
+paper_figures/figures/
